@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -8,19 +8,62 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 const API_URL = (
-  process.env.NEXT_PUBLIC_DJANGO_API_URL || "https://grand-hills-hotel-backend.onrender.com"
+  process.env.NEXT_PUBLIC_DJANGO_API_URL ||
+  "https://grand-hills-hotel-backend.onrender.com"
 ).replace(/\/$/, "");
 
 export default function LoginPage() {
   const router = useRouter();
 
   const [mode, setMode] = useState<"login" | "signup">("login");
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  async function redirectByRole(token: string) {
+    const response = await fetch(`${API_URL}/api/accounts/me/`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.detail ||
+          "Your account was created, but your hotel profile could not be verified. Please contact the hotel administrator."
+      );
+    }
+
+    const account = result.account;
+
+    if (!account?.role) {
+      throw new Error("Your account has no valid hotel role.");
+    }
+
+    if (account.role === "GUEST") {
+      router.replace("/guest-dashboard");
+    } else if (account.role === "RECEPTIONIST") {
+      router.replace("/receptionist-dashboard");
+    } else if (account.role === "ADMIN") {
+      router.replace("/admin-dashboard");
+    } else {
+      throw new Error("Your account has an unrecognized role.");
+    }
+
+    router.refresh();
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,31 +71,57 @@ export default function LoginPage() {
     setMessage("");
 
     try {
+      const cleanEmail = email.trim().toLowerCase();
+
+      // Validate email format.
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(cleanEmail)) {
+        throw new Error("Please enter a valid email address.");
+      }
+
       if (mode === "signup") {
+        if (fullName.trim().length < 2) {
+          throw new Error("Please enter your full name.");
+        }
+
+        if (password.length < 6) {
+          throw new Error("Your password must contain at least 6 characters.");
+        }
+
+        if (password !== confirmPassword) {
+          throw new Error("Your passwords do not match. Please try again.");
+        }
+
         const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
+          email: cleanEmail,
           password,
           options: {
             data: {
               full_name: fullName.trim(),
             },
-            emailRedirectTo: `${window.location.origin}/login`,
           },
         });
 
         if (error) throw error;
 
-        setMessage(
-          !data.session
-            ? "Registration successful. Please check your email to confirm your account before logging in."
-            : "Registration successful. Your account is ready. You can now log in."
-        );
+        const token = data.session?.access_token;
 
+        if (!token) {
+          throw new Error(
+            "Your account was created, but Supabase did not provide a login session. Please check that Confirm email is disabled in Supabase Authentication settings."
+          );
+        }
+
+        setMessage("Registration successful. Opening your dashboard...");
+
+        await redirectByRole(token);
         return;
       }
 
+      // Existing login functionality.
       const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
+        email: cleanEmail,
         password,
       });
 
@@ -64,49 +133,7 @@ export default function LoginPage() {
         throw new Error("Login succeeded, but no session was returned.");
       }
 
-      const response = await fetch(`${API_URL}/api/accounts/me/`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        cache: "no-store",
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.detail ||
-            "Login succeeded, but Django could not verify your account."
-        );
-      }
-
-      const account = result.account;
-
-      if (!account?.role) {
-        throw new Error("Django returned an invalid account response.");
-      }
-
-      if (account.role === "GUEST") {
-        router.replace("/guest-dashboard");
-        router.refresh();
-        return;
-      }
-
-      if (account.role === "RECEPTIONIST") {
-        router.replace("/receptionist-dashboard");
-        router.refresh();
-        return;
-      }
-
-      if (account.role === "ADMIN") {
-        router.replace("/admin-dashboard");
-        router.refresh();
-        return;
-      }
-
-      throw new Error("Your account has an unrecognized role.");
+      await redirectByRole(token);
     } catch (error) {
       setMessage(
         error instanceof Error
@@ -122,6 +149,9 @@ export default function LoginPage() {
     setMode(nextMode);
     setMessage("");
     setPassword("");
+    setConfirmPassword("");
+    setShowPassword(false);
+    setShowConfirmPassword(false);
   }
 
   return (
@@ -197,6 +227,7 @@ export default function LoginPage() {
                   id="fullName"
                   type="text"
                   required
+                  minLength={2}
                   autoComplete="name"
                   value={fullName}
                   onChange={(event) => setFullName(event.target.value)}
@@ -224,6 +255,12 @@ export default function LoginPage() {
                 placeholder="you@example.com"
                 className="w-full rounded-xl border border-[#e5dfdb] bg-white px-4 py-3.5 text-sm text-[#292322] outline-none transition placeholder:text-[#aaa19c] focus:border-[#812c43] focus:ring-4 focus:ring-[#812c43]/10"
               />
+
+              {mode === "signup" && (
+                <p className="mt-2 text-xs text-[#99908b]">
+                  Please enter a valid email address that you can access.
+                </p>
+              )}
             </div>
 
             <div>
@@ -265,9 +302,66 @@ export default function LoginPage() {
               )}
             </div>
 
+            {mode === "signup" && (
+              <div>
+                <label
+                  htmlFor="confirmPassword"
+                  className="mb-2 block text-sm font-semibold text-[#393230]"
+                >
+                  Confirm password
+                </label>
+
+                <div className="relative">
+                  <input
+                    id="confirmPassword"
+                    type={showConfirmPassword ? "text" : "password"}
+                    required
+                    minLength={6}
+                    autoComplete="new-password"
+                    value={confirmPassword}
+                    onChange={(event) =>
+                      setConfirmPassword(event.target.value)
+                    }
+                    placeholder="Re-enter your password"
+                    className="w-full rounded-xl border border-[#e5dfdb] bg-white px-4 py-3.5 pr-20 text-sm text-[#292322] outline-none transition placeholder:text-[#aaa19c] focus:border-[#812c43] focus:ring-4 focus:ring-[#812c43]/10"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShowConfirmPassword(!showConfirmPassword)
+                    }
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#812c43] hover:text-[#5e1d30]"
+                  >
+                    {showConfirmPassword ? "Hide" : "Show"}
+                  </button>
+                </div>
+
+                {confirmPassword.length > 0 && (
+                  <p
+                    className={`mt-2 text-xs ${
+                      password === confirmPassword
+                        ? "text-green-700"
+                        : "text-red-600"
+                    }`}
+                  >
+                    {password === confirmPassword
+                      ? "Passwords match."
+                      : "Passwords do not match."}
+                  </p>
+                )}
+              </div>
+            )}
+
             <button
               type="submit"
-              disabled={loading}
+              disabled={
+                loading ||
+                (mode === "signup" &&
+                  password.length > 0 &&
+                  confirmPassword.length > 0 &&
+                  password !== confirmPassword)
+              }
               className="w-full rounded-xl bg-[#812c43] px-5 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#682136] focus:outline-none focus:ring-4 focus:ring-[#812c43]/20 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading
@@ -277,19 +371,6 @@ export default function LoginPage() {
                   : "Create my account"}
             </button>
           </form>
-
-          {message && (
-            <div
-              role="status"
-              className={`mt-5 rounded-xl border p-4 text-sm leading-6 ${
-                message.toLowerCase().includes("successful")
-                  ? "border-green-200 bg-green-50 text-green-800"
-                  : "border-red-200 bg-red-50 text-red-700"
-              }`}
-            >
-              {message}
-            </div>
-          )}
 
           <div className="mt-7 text-center">
             <p className="text-sm text-[#89817d]">
@@ -307,6 +388,19 @@ export default function LoginPage() {
               </button>
             </p>
           </div>
+
+          {message && (
+            <div
+              role="status"
+              className={`mt-5 rounded-xl border p-4 text-sm leading-6 ${
+                message.toLowerCase().includes("successful")
+                  ? "border-green-200 bg-green-50 text-green-800"
+                  : "border-red-200 bg-red-50 text-red-700"
+              }`}
+            >
+              {message}
+            </div>
+          )}
         </div>
 
         <div className="mt-7 text-center">
