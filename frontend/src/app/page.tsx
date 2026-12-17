@@ -1553,7 +1553,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* Footer */}
+            {/* Footer */}
       <footer className="bg-gradient-to-b from-[#002b59] to-[#001630] px-5 py-7 text-center text-white sm:py-8">
         <div className="mx-auto flex justify-center">
           <Image
@@ -1568,28 +1568,90 @@ export default function Home() {
         <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#e5c47e] sm:text-[11px]">
           Comfort • Elegance • Excellence
         </p>
-        <p className="mt-1 text-xs text-slate-300">Comfort, elegance and exceptional hospitality.</p>
 
+        <p className="mt-1 text-xs text-slate-300">
+          Comfort, elegance and exceptional hospitality.
+        </p>
+
+        {/* Hotel Contact Information */}
         <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-200">
-          <a href={`tel:${HOTEL_PHONE.replace(/\s/g, "")}`} className="transition hover:text-[#f0d28e]">{HOTEL_PHONE}</a>
+          <a
+            href={`tel:${HOTEL_PHONE.replace(/\s/g, "")}`}
+            className="transition hover:text-[#f0d28e]"
+          >
+            {HOTEL_PHONE}
+          </a>
+
           <span className="hidden text-[#d4ad62] sm:inline">•</span>
-          <a href={`mailto:${HOTEL_EMAIL}`} className="transition hover:text-[#f0d28e]">{HOTEL_EMAIL}</a>
+
+          <a
+            href={`mailto:${HOTEL_EMAIL}`}
+            className="transition hover:text-[#f0d28e]"
+          >
+            {HOTEL_EMAIL}
+          </a>
         </div>
 
-        <nav aria-label="Footer navigation" className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-medium text-slate-200 sm:gap-x-6">
+        {/* Footer Navigation */}
+        <nav
+          aria-label="Footer navigation"
+          className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-medium text-slate-200 sm:gap-x-6"
+        >
           {navigationLinks.map((link) => (
-            <a key={link.label} href={link.href} className="transition hover:text-[#f0d28e]">
+            <a
+              key={link.label}
+              href={link.href}
+              className="transition hover:text-[#f0d28e]"
+            >
               {link.label}
             </a>
           ))}
         </nav>
 
+        {/* WhatsApp */}
         <div className="mt-4 flex justify-center">
-          <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#d4ad62]/70 px-4 py-1.5 text-xs font-semibold text-[#f0d28e] transition hover:bg-[#d4ad62] hover:text-[#001630]">
+          <a
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-[#d4ad62]/70 px-4 py-1.5 text-xs font-semibold text-[#f0d28e] transition hover:bg-[#d4ad62] hover:text-[#001630]"
+          >
             WhatsApp
           </a>
         </div>
 
+        {/* Student / Project Developer Information */}
+        <div className="mx-auto mt-6 max-w-xl border-t border-white/15 pt-4">
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#e5c47e]">
+            Project Developer
+          </h3>
+
+          <div className="mt-3 space-y-2 text-xs text-slate-300">
+            <p>
+              <span className="font-semibold text-white">Student Name:</span>{" "}
+              Niyogisubizo Benoit
+            </p>
+
+            <p>
+              <span className="font-semibold text-white">
+                Registration Number:
+              </span>{" "}
+              223007262
+            </p>
+
+            <p>
+              <span className="font-semibold text-white">Student Email:</span>{" "}
+              <a
+                href="mailto:benoitguz05@gmail.com"
+                className="transition hover:text-[#f0d28e]"
+              >
+                benoitguz05@gmail.com
+              </a>
+            </p>
+          </div>
+        </div>
+
+        {/* Copyright */}
         <div className="mx-auto mt-5 max-w-7xl border-t border-white/15 pt-3">
           <p className="text-[11px] text-slate-400">
             © {currentYear ?? "2026"} Grand Hills Hotel. All rights reserved.
