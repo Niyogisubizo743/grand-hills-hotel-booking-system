@@ -1,10 +1,6 @@
 # GRAND HILLS HOTEL
-
 ## Hotel Room Booking System
-
-**A Full-Stack Web-Based Hotel Management and Reservation System**
-
-[![Live Website](https://img.shields.io/badge/Live%20Website-Visit%20Grand%20Hills%20Hotel-1f8b4d?style=for-the-badge)](https://grand-hills-hotel-booking-system.vercel.app/)
+### A Full-Stack Web-Based Hotel Management and Reservation System
 
 **Live Website:** https://grand-hills-hotel-booking-system.vercel.app/
 
@@ -12,7 +8,7 @@
 
 ---
 
-# Academic Project Information
+## Academic Project Information
 
 | Item | Details |
 |---|---|
@@ -28,92 +24,97 @@
 
 # 1. Project Overview
 
-Grand Hills Hotel is a full-stack web-based hotel room booking system developed to simplify hotel reservations and daily hotel management operations.
+I developed **Grand Hills Hotel** as a full-stack web-based hotel room booking system to simplify hotel reservations and daily hotel management operations.
 
-The system provides an online platform where guests can explore hotel rooms, check availability, make reservations, and manage their bookings.
+My aim was to develop an online platform where guests can explore hotel rooms, check availability, make reservations, and manage their bookings without having to visit the hotel physically.
 
-It also provides dedicated dashboards for receptionists and administrators to manage hotel operations, including reservations, guests, rooms, payments, staff, and hotel settings.
+I also developed dedicated dashboards for receptionists and administrators to support hotel operations, including reservation management, guest management, room management, payment records, staff management, and hotel settings.
 
-The system uses Next.js for the frontend, Django REST Framework for the backend, and Supabase PostgreSQL for database storage. Supabase Authentication manages user authentication.
+To develop this application, I used Next.js for the frontend, Django REST Framework for the backend, and Supabase PostgreSQL for database storage. I also integrated Supabase Authentication to manage user authentication.
 
-The main objective is to provide a secure, reliable, and user-friendly hotel booking and management solution.
+Through this project, I aimed to provide a secure, reliable, and user-friendly solution for hotel booking and management.
 
-**Live application:**  
+**Live application:**
+
 https://grand-hills-hotel-booking-system.vercel.app/
 
 # 2. Project Objectives
 
-The main objectives are:
+The main objectives I aimed to achieve through this project were:
 
-1. Develop a web-based hotel room reservation system.
-2. Allow guests to search for available rooms and make bookings online.
-3. Prevent overlapping reservations for the same room.
-4. Calculate booking prices on the server.
-5. Implement secure authentication and role-based authorization.
-6. Provide receptionists with tools to manage reservations and guest services.
-7. Provide administrators with hotel management functionality.
-8. Generate hotel occupancy information and management reports.
-9. Apply database transactions and concurrency protection.
-10. Deploy the application for online access and demonstration.
+- To develop a web-based hotel room reservation system.
+- To allow guests to search for available rooms and make bookings online.
+- To prevent overlapping reservations for the same room.
+- To calculate booking prices on the server instead of trusting frontend calculations.
+- To implement secure authentication and role-based authorization.
+- To provide receptionists with tools to manage reservations and guest services.
+- To provide administrators with hotel management functionality.
+- To generate hotel occupancy information and management reports.
+- To apply database transactions and concurrency protection to critical booking operations.
+- To deploy the application so that it can be accessed and demonstrated online.
 
 # 3. Technologies Used
 
-| Technology | Purpose |
+I selected the following technologies to develop and deploy the application:
+
+| Technology | How I Used It |
 |---|---|
-| Next.js | Frontend application |
-| React | User interface components |
-| TypeScript | Frontend programming language |
-| Tailwind CSS | Interface styling |
-| Python | Backend programming language |
-| Django | Backend framework |
-| Django REST Framework | REST API development |
-| Supabase PostgreSQL | Relational database |
-| Supabase Auth | User authentication |
-| Supabase Storage | Hotel room image storage |
-| Git | Version control |
-| GitHub | Source code hosting |
-| Vercel | Frontend deployment |
-| Render | Backend deployment |
+| Next.js | Developing the frontend application |
+| React | Building reusable user interface components |
+| TypeScript | Writing frontend application code |
+| Tailwind CSS | Styling the website and dashboards |
+| Python | Backend programming |
+| Django | Developing the backend application |
+| Django REST Framework | Creating REST API endpoints |
+| Supabase PostgreSQL | Storing relational application data |
+| Supabase Auth | Managing user authentication |
+| Supabase Storage | Storing hotel room images |
+| Git | Managing source code versions |
+| GitHub | Hosting the project source code |
+| Vercel | Deploying the frontend |
+| Render | Deploying the backend |
 
 # 4. System Architecture
 
-The application follows a three-tier architecture.
+I designed the application using a three-tier architecture. This separates the presentation layer, application logic, and database operations.
 
 ## 4.1 Presentation Tier
 
-The presentation tier is developed using Next.js, React, TypeScript, and Tailwind CSS.
+I developed the presentation tier using Next.js, React, TypeScript, and Tailwind CSS.
 
-It provides interfaces for:
+This tier provides the user interfaces for:
 
 - Hotel visitors.
 - Registered guests.
 - Receptionists.
 - Administrators.
 
-It handles user interaction, form submission, room searches, dashboard navigation, and displaying API responses.
+I used this tier to handle user interactions, form submissions, room searches, dashboard navigation, and the display of responses received from the backend API.
 
 ## 4.2 Application Tier
 
-The application tier is developed using Django and Django REST Framework.
+I developed the application tier using Django and Django REST Framework.
 
-It handles:
+This tier is responsible for processing application requests and enforcing the main business rules.
 
-- API requests and responses.
-- Authentication verification.
-- Role-based permissions.
-- Input validation.
-- Room availability checking.
-- Booking creation and management.
-- Booking price calculation.
-- Payment management.
-- Hotel management operations.
-- Occupancy analytics.
+Its responsibilities include:
+
+- Processing API requests and responses.
+- Verifying authentication.
+- Applying role-based permissions.
+- Validating user input.
+- Checking room availability.
+- Creating and managing bookings.
+- Calculating booking prices.
+- Managing payment records.
+- Supporting hotel management operations.
+- Providing occupancy analytics.
 
 ## 4.3 Database Tier
 
-The database tier uses Supabase PostgreSQL.
+I used Supabase PostgreSQL as the relational database for storing the application's data.
 
-It stores:
+The main data stored includes:
 
 - Hotel rooms.
 - User profiles.
@@ -123,53 +124,36 @@ It stores:
 - Room gallery image references.
 - Hotel settings.
 
-Supabase Auth provides the authentication service, while Supabase Storage is used for hotel images.
+I also integrated Supabase Auth for authentication and Supabase Storage for storing hotel images.
 
 ## 4.4 Request Flow
 
-The main booking request follows this process:
+The following steps explain how I designed the main booking request process:
 
-1. A guest selects a room and submits booking information through Next.js.
+1. A guest selects a room and submits booking information through the Next.js frontend.
 2. Next.js sends an HTTP request to the Django REST API.
-3. The frontend includes the user's Supabase access token.
+3. The frontend includes the user's Supabase access token when making a protected request.
 4. Django verifies the user's identity and role.
 5. Django validates the booking information.
-6. Django checks room availability and booking conflicts.
-7. Django calculates the total price.
+6. Django checks room availability and possible booking conflicts.
+7. Django calculates the total booking price.
 8. Django saves the booking in Supabase PostgreSQL.
-9. Django returns the response to Next.js.
-10. Next.js displays the booking result.
+9. Django returns a response to Next.js.
+10. Next.js displays the booking result to the guest.
 
 ### Architecture Diagram
 
-```mermaid
-flowchart TD
-    A[Guest / Receptionist / Admin]
-    B[Next.js Frontend]
-    C[Supabase Auth]
-    D[Django REST API]
-    E[Authentication and Permissions]
-    F[Booking Business Logic]
-    G[Supabase PostgreSQL]
-    H[Supabase Storage]
+The diagram below represents the architecture I used to connect the frontend, backend, authentication service, database, and image storage.
 
-    A --> B
-    B <--> C
-    B -->|HTTP Request and Access Token| D
-    D --> E
-    E --> F
-    F <--> G
-    B -->|Image URLs| H
-    D -->|API Response| B
-```
+[Insert the actual system architecture diagram here.]
 
 # 5. User Roles and Permissions
 
-The system supports three main user roles.
+I implemented three main user roles to separate the responsibilities and permissions of different users.
 
 ## 5.1 Guest
 
-Guests can:
+I provided guests with the following functionality:
 
 - Register and log in.
 - Browse hotel rooms.
@@ -181,6 +165,8 @@ Guests can:
 - View booking information and status.
 
 ## 5.2 Receptionist
+
+I provided receptionists with a dedicated dashboard to support daily hotel operations.
 
 Receptionists can:
 
@@ -197,6 +183,8 @@ Receptionists can:
 
 ## 5.3 Administrator
 
+I also implemented an administrator role for managing the main hotel operations.
+
 Administrators can:
 
 - Access the administrator dashboard.
@@ -212,7 +200,11 @@ Administrators can:
 
 # 6. Main System Features
 
+During development, I organized the application into a public hotel website and three role-based dashboards.
+
 ## 6.1 Public Hotel Website
+
+I developed the public website with the following features:
 
 - Hotel homepage.
 - Hotel room listings.
@@ -226,13 +218,17 @@ Administrators can:
 
 ## 6.2 Guest Dashboard
 
-- Guest account information.
-- Room booking.
-- Personal booking history.
-- Booking status.
-- Eligible booking cancellation.
+The guest dashboard allows registered guests to:
+
+- View account information.
+- Make room bookings.
+- View personal booking history.
+- Check booking status.
+- Cancel eligible bookings.
 
 ## 6.3 Receptionist Dashboard
+
+I developed the receptionist dashboard to support:
 
 - Reservation overview.
 - Booking confirmation.
@@ -245,6 +241,8 @@ Administrators can:
 
 ## 6.4 Administrator Dashboard
 
+I developed the administrator dashboard to provide access to:
+
 - Hotel overview.
 - Room management.
 - Booking management.
@@ -256,11 +254,13 @@ Administrators can:
 
 # 7. Database Design
 
-The system uses Supabase PostgreSQL as its relational database.
+I used Supabase PostgreSQL as the relational database for my project.
+
+I organized the database into related tables so that the application can store and retrieve hotel information consistently.
 
 ## 7.1 Main Database Tables
 
-| Table | Description |
+| Table | Purpose |
 |---|---|
 | `rooms` | Stores hotel room information, room types, prices, capacity, and status. |
 | `profiles` | Stores user profile information and roles. |
@@ -272,7 +272,7 @@ The system uses Supabase PostgreSQL as its relational database.
 
 ## 7.2 Database Relationships
 
-The main relationships include:
+I designed the main database relationships as follows:
 
 - One guest profile can have multiple bookings.
 - One room can have multiple bookings over different dates.
@@ -281,11 +281,11 @@ The main relationships include:
 - Payments are associated with bookings.
 - Rooms can have multiple gallery images.
 
-Primary keys and foreign keys maintain relationships between database records.
+I used primary keys and foreign keys to maintain relationships between database records.
 
 ## 7.3 Database Constraints
 
-The database design uses:
+In designing the database, I used or considered the following database integrity mechanisms:
 
 - Primary keys.
 - Foreign keys.
@@ -296,46 +296,56 @@ The database design uses:
 
 # 8. Booking Business Rules
 
-The backend enforces the main hotel booking rules.
+One of the important parts of my project was implementing booking rules in the Django backend.
+
+I placed the main validation and price calculation on the server so that the frontend cannot be trusted to make these decisions.
 
 ## 8.1 Date Validation
 
-- Check-in date must be valid.
-- Check-out date must be later than check-in.
+I implemented booking date validation to ensure that:
+
+- The check-in date is valid.
+- The check-out date is later than the check-in date.
 - Past check-in dates are rejected.
 - Hotel settings control whether same-day bookings are allowed.
 - Maximum booking duration is controlled by hotel settings.
 
 ## 8.2 Booking Overlap Prevention
 
-A room cannot have two active reservations that overlap.
+I implemented a booking conflict check to prevent the same room from being reserved by different guests for overlapping dates.
 
-The backend checks existing bookings using the following date-overlap condition:
+The date-overlap condition used in the backend is:
 
 ```python
 check_in__lt=check_out,
 check_out__gt=check_in
 ```
 
-Cancelled bookings are excluded from active booking conflict checks.
+I exclude cancelled bookings from active booking conflict checks.
+
+This validation helps ensure that a room is not assigned to conflicting active reservations.
 
 ## 8.3 Server-Side Price Calculation
 
-The booking total is calculated by Django, not trusted from the frontend.
+I implemented booking price calculation in Django rather than trusting a total price submitted by the frontend.
+
+The calculation is:
 
 **Total Price = Number of Nights × Room Price Per Night**
 
 For example:
 
-- Room price per night: 100
-- Number of nights: 3
-- Total booking price: 300
+| Item | Value |
+|---|---:|
+| Room price per night | 100 |
+| Number of nights | 3 |
+| Total booking price | 300 |
 
 The backend retrieves the room price and calculates the total before saving the reservation.
 
 ## 8.4 HTTP Status Codes
 
-The API uses appropriate HTTP status codes.
+I used appropriate HTTP status codes to communicate the results of API requests.
 
 | Status | Meaning |
 |---|---|
@@ -349,9 +359,9 @@ The API uses appropriate HTTP status codes.
 
 # 9. Authentication and Security
 
-The application uses Supabase Authentication and Django REST Framework authentication.
+I integrated Supabase Authentication with Django REST Framework to manage user authentication and protect application endpoints.
 
-The authentication process includes:
+The authentication process works as follows:
 
 1. A user registers or logs in through Supabase Auth.
 2. Supabase provides an access token.
@@ -359,11 +369,11 @@ The authentication process includes:
 4. Django verifies the token.
 5. Django identifies the corresponding user profile.
 6. Django checks the user's role and permissions.
-7. The request is allowed or rejected according to the permission rules.
+7. Django allows or rejects the request according to the permission rules.
 
-Role-based permissions protect guest, receptionist, and administrator operations.
+I implemented role-based permissions to separate guest, receptionist, and administrator operations.
 
-The system also applies:
+I also applied the following security measures:
 
 - Server-side validation.
 - Guest booking ownership checks.
@@ -372,13 +382,13 @@ The system also applies:
 - CORS configuration for authorized frontend origins.
 - Environment variables for sensitive configuration.
 
-Private credentials must be stored in environment variables and must never be exposed in public frontend code or committed to version control.
+I keep private credentials in environment variables. Database passwords, Supabase secret keys, and access tokens should never be exposed in public frontend code or committed to version control.
 
 # 10. Backend API
 
-The backend is developed using Django REST Framework.
+I developed the backend using Django REST Framework to provide API endpoints through which the Next.js frontend communicates with the application.
 
-The main API functionality includes the following endpoint groups.
+The main API functionality is organized into the following endpoint groups.
 
 ## 10.1 Public and Guest Endpoints
 
@@ -428,7 +438,7 @@ Individual detail endpoints are also available for relevant management resources
 
 # 11. Project Structure
 
-The project is organized into frontend and backend applications.
+I organized my project into separate frontend and backend applications to make development and maintenance easier.
 
 ```text
 grand-hills-hotel-next/
@@ -455,13 +465,15 @@ grand-hills-hotel-next/
 └── README.md
 ```
 
-This is a simplified representation. Individual folders contain additional application files, configurations, components, and resources.
+This is a simplified representation of my project structure. Individual folders contain additional application files, configurations, components, and resources.
 
 # 12. Local Installation and Configuration
 
+The following instructions explain how I set up the project for local development.
+
 ## 12.1 Requirements
 
-Install the following software:
+Before running the application, I need the following software and services:
 
 - Python.
 - Node.js and npm.
@@ -471,37 +483,37 @@ Install the following software:
 
 ## 12.2 Backend Setup
 
-Open PowerShell and navigate to the backend directory:
+First, I open PowerShell and navigate to the backend directory:
 
 ```powershell
 cd backend
 ```
 
-Activate the Python virtual environment:
+I activate the Python virtual environment:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the required dependencies:
+I install the required dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-Check the Django configuration:
+I check the Django configuration:
 
 ```powershell
 python manage.py check
 ```
 
-Run the backend tests:
+I can run the backend tests using:
 
 ```powershell
 python manage.py test
 ```
 
-Start the Django development server:
+Finally, I start the Django development server:
 
 ```powershell
 python manage.py runserver
@@ -509,37 +521,43 @@ python manage.py runserver
 
 The local backend normally runs at:
 
-`http://127.0.0.1:8000/`
+```text
+http://127.0.0.1:8000/
+```
 
 ## 12.3 Frontend Setup
 
-Open another PowerShell terminal and navigate to the frontend directory:
+I open another PowerShell terminal and navigate to the frontend directory:
 
 ```powershell
 cd frontend
 ```
 
-Install dependencies:
+I install the frontend dependencies:
 
 ```powershell
 npm install
 ```
 
-Start the Next.js development server:
+I start the Next.js development server:
 
 ```powershell
 npm run dev
 ```
 
-Open the website:
+I can then open the website at:
 
-`http://localhost:3000/`
+```text
+http://localhost:3000/
+```
 
 Both the frontend and backend must be running for complete local operation.
 
 ## 12.4 Environment Variables
 
-The application requires environment variables for:
+I use environment variables to configure the application for different environments.
+
+The application requires configuration for:
 
 - Supabase project URL.
 - Supabase authentication configuration.
@@ -560,17 +578,19 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 NEXT_PUBLIC_DJANGO_API_URL=http://127.0.0.1:8000
 ```
 
-Backend environment variables must be configured according to the Django settings and the actual database and Supabase configuration.
+I configure the backend environment variables according to the Django settings and the actual database and Supabase configuration.
 
-Never publish database passwords, Supabase secret keys, or access tokens.
+I never publish database passwords, Supabase secret keys, or access tokens.
 
 # 13. Testing and Verification
 
+I used Django's system check, automated tests, frontend build checks, and manual functional testing to verify different parts of the application.
+
 ## 13.1 Backend Testing
 
-The backend has previously been tested using Django's system check and automated test suite.
+I use Django's built-in testing framework to test backend functionality and permissions.
 
-Commands:
+The commands are:
 
 ```powershell
 python manage.py check
@@ -578,7 +598,7 @@ python manage.py check
 python manage.py test
 ```
 
-**Previously recorded test results:**
+My previously recorded test results were:
 
 | Test Information | Result |
 |---|---:|
@@ -587,25 +607,25 @@ python manage.py test
 | Failures | 0 |
 | Errors | 0 |
 
-These are recorded results from an earlier test run. Run the tests again to confirm the current codebase still passes.
+These are results from an earlier test run. I should run the tests again to confirm that the current codebase still passes.
 
 The automated tests cover application functionality and role-based security permissions.
 
 ## 13.2 Frontend Production Build
 
-The frontend production build can be tested using:
+I use the following command to check whether the frontend can be built for production:
 
 ```powershell
 npm run build
 ```
 
-The latest recorded build completed successfully, including TypeScript validation and static page generation.
+My latest recorded build completed successfully, including TypeScript validation and static page generation.
 
-These results should be refreshed after significant code changes.
+I should repeat this check after significant code changes to confirm that the current version still builds successfully.
 
 ## 13.3 Manual Functional Testing
 
-The system has undergone manual testing of:
+I have also used manual testing to check important parts of the application, including:
 
 - Guest dashboard operations.
 - Receptionist dashboard operations.
@@ -619,57 +639,63 @@ The system has undergone manual testing of:
 
 ## 13.4 Overlapping Booking Verification
 
-The application checks for existing reservations before accepting a booking.
+I implemented backend validation to check existing reservations before accepting a new booking.
 
-An overlapping booking request is rejected by the backend with a validation response so the frontend can display an understandable message.
+When a booking request overlaps with an existing active reservation for the same room, the backend rejects the request with a validation response so that the frontend can display an understandable message.
 
 # 14. PostgreSQL Transactions and Concurrency Protection
 
-The booking system uses PostgreSQL database transactions and row-level locking.
+For critical booking operations, I use PostgreSQL database transactions and row-level locking techniques.
 
-The main techniques include:
+The main techniques used in my booking implementation include:
 
 - Django `transaction.atomic()`.
 - PostgreSQL row-level locking using `select_for_update()`.
 - Rechecking room availability inside the transaction.
 - Locking room records during booking creation and relevant booking updates.
 
-This approach helps prevent two users from creating conflicting reservations for the same room and dates, provided all booking operations follow the same locking protocol.
+I use these techniques to help prevent two users from creating conflicting reservations for the same room and dates.
 
-A real simultaneous-user concurrency test should be performed using an isolated test database before claiming that concurrent execution has been verified.
+This protection depends on all relevant booking operations following the same locking protocol.
+
+A real simultaneous-user concurrency test should be performed using an isolated test database before I claim that concurrent execution has been verified.
 
 ## 14.1 Concurrency Verification Procedure
 
-A suitable verification procedure is:
+To verify concurrent booking protection, I would follow these steps:
 
 1. Prepare an isolated PostgreSQL test database.
 2. Create two independent authenticated booking requests.
 3. Make both requests target the same room and overlapping dates.
 4. Execute the requests concurrently.
 5. Inspect the returned API responses.
-6. Verify the database contains only one active booking for the conflicting period.
-7. Record the results.
+6. Verify that the database contains only one active booking for the conflicting period.
+7. Record the test results.
 
-The production hotel database should not be used for destructive concurrency testing.
+I would not use the production hotel database for destructive concurrency testing.
 
 # 15. Deployment
 
-The system consists of two main applications deployed separately and configured to communicate with each other.
+After developing the frontend and backend, I deployed the two applications separately and configured them to communicate with each other.
+
+I used Vercel to host the Next.js frontend, Render to host the Django backend, and Supabase to provide the database, authentication, and storage services.
 
 ## 15.1 Frontend Deployment
 
-The Next.js frontend is deployed using Vercel.
+I deployed the Next.js frontend using Vercel.
 
-Deployment configuration:
+My deployment configuration is:
 
-- Source code repository: GitHub.
-- Git branch: `main`.
-- Frontend project directory: `frontend`.
-- Hosting platform: Vercel.
+| Item | Configuration |
+|---|---|
+| Source code repository | GitHub |
+| Git branch | `main` |
+| Frontend project directory | `frontend` |
+| Hosting platform | Vercel |
 
-The deployment process includes:
+The deployment process involved:
 
-1. Pushing project source code to GitHub.
+1. Pushing the project source code to GitHub.
 2. Connecting the repository to Vercel.
 3. Configuring frontend environment variables.
 4. Setting the project root directory to `frontend`.
@@ -678,18 +704,20 @@ The deployment process includes:
 
 ## 15.2 Backend Deployment
 
-The Django backend is deployed using Render.
+I deployed the Django backend using Render.
 
-Deployment configuration:
+My deployment configuration is:
 
-- Source code repository: GitHub.
-- Git branch: `main`.
-- Backend project directory: `backend`.
-- Hosting platform: Render.
+| Item | Configuration |
+|---|---|
+| Source code repository | GitHub |
+| Git branch | `main` |
+| Backend project directory | `backend` |
+| Hosting platform | Render |
 
-The deployment process includes:
+The deployment process involved:
 
-1. Pushing project source code to GitHub.
+1. Pushing the project source code to GitHub.
 2. Creating a Python web service on Render.
 3. Configuring the backend project directory.
 4. Installing dependencies from `requirements.txt`.
@@ -702,7 +730,7 @@ The deployment process includes:
 
 ## 15.3 Production Configuration
 
-The production deployment uses:
+For the production environment, I configured the application to use:
 
 - HTTPS for communication.
 - Supabase PostgreSQL for application data.
@@ -712,7 +740,7 @@ The production deployment uses:
 - Render for backend hosting.
 - GitHub for source code management.
 
-The following configuration must be maintained:
+I also ensured that the following configuration requirements were considered:
 
 - Database credentials must remain private.
 - Supabase authentication must work correctly.
@@ -725,7 +753,7 @@ The following configuration must be maintained:
 
 ## 15.4 Production URLs
 
-The Grand Hills Hotel Booking System has been successfully deployed.
+I successfully deployed the Grand Hills Hotel Booking System using separate hosting platforms for the frontend and backend.
 
 | Application | Hosting Platform | Production URL |
 |---|---|---|
@@ -739,126 +767,151 @@ The Grand Hills Hotel Booking System has been successfully deployed.
 
 https://grand-hills-hotel-booking-system.vercel.app/
 
-The Next.js frontend communicates with the Django REST API through HTTPS requests.
+In my production deployment, the Next.js frontend communicates with the Django REST API through HTTPS requests.
 
 The Django backend connects to Supabase PostgreSQL for hotel application data and uses Supabase Authentication to verify users.
 
 # 16. Lecturer Demonstration Guide
 
-The following procedure demonstrates the integration of the frontend, backend, authentication, and database.
+In this section, I explain how I can demonstrate the main functionality of my project to my lecturer.
+
+My demonstration will show how the frontend, backend, authentication service, and database work together.
 
 ## 16.1 Guest Booking Demonstration
 
-1. Open the Grand Hills Hotel website.
-2. Log in using a guest account.
-3. Search for available rooms.
-4. Select a room.
-5. Enter booking dates and guest information.
-6. Submit the booking.
-7. Inspect the browser Network tab.
-8. Identify the Django booking API request.
-9. Inspect the request status and response.
-10. Open Supabase Table Editor.
-11. Verify that the booking was saved in the database.
+I will demonstrate the guest booking process using the following steps:
+
+1. I will open the Grand Hills Hotel website.
+2. I will log in using a guest account.
+3. I will search for available rooms.
+4. I will select a room.
+5. I will enter the booking dates and guest information.
+6. I will submit the booking.
+7. I will open the browser Network tab.
+8. I will identify the Django booking API request.
+9. I will inspect the request status and response.
+10. I will open Supabase Table Editor.
+11. I will verify that the booking has been saved in the database.
 
 ## 16.2 Receptionist Demonstration
 
-1. Log in using a receptionist account.
-2. Open the receptionist dashboard.
-3. View the reservation created by the guest.
-4. Confirm the reservation.
-5. Demonstrate guest check-in.
-6. Demonstrate guest check-out.
-7. Show payment management.
+I will demonstrate receptionist functionality by:
+
+1. Logging in using a receptionist account.
+2. Opening the receptionist dashboard.
+3. Viewing the reservation created by the guest.
+4. Confirming the reservation.
+5. Demonstrating guest check-in.
+6. Demonstrating guest check-out.
+7. Showing payment management.
 
 ## 16.3 Overlapping Booking Demonstration
+
+To demonstrate how I prevent conflicting reservations, I will:
 
 1. Select a room with an existing active booking.
 2. Submit another booking for overlapping dates.
 3. Inspect the API response.
 4. Show the HTTP 400 validation response.
-5. Explain how the backend prevents the conflicting reservation.
+5. Explain how I implemented the backend validation to prevent the conflicting reservation.
 
 ## 16.4 Administrator Demonstration
 
-1. Log in using an administrator account.
-2. Open the administrator dashboard.
-3. Demonstrate room management.
-4. Demonstrate booking management.
-5. Demonstrate guest and staff management.
-6. Demonstrate payment management.
-7. Show hotel settings and reports.
+I will demonstrate administrator functionality by:
+
+1. Logging in using an administrator account.
+2. Opening the administrator dashboard.
+3. Demonstrating room management.
+4. Demonstrating booking management.
+5. Demonstrating guest and staff management.
+6. Demonstrating payment management.
+7. Showing hotel settings and reports.
 
 ## 16.5 Automated Testing Demonstration
 
-Show the Django terminal and execute:
+I will open the Django terminal and execute:
 
 ```powershell
 python manage.py test
 ```
 
-Explain the test results and how they help verify the backend functionality and permissions.
+I will explain the test results and how I use automated testing to verify backend functionality and permissions.
 
 # 17. Lecturer's Integration Question
 
 **Question: Which tier talks to Supabase?**
 
-The expected explanation is:
+**My explanation:**
 
-Django is responsible for hotel booking database operations. Next.js sends HTTP requests to the Django REST API. Django validates requests, applies business rules, and communicates with Supabase PostgreSQL.
+In my project, I use Django as the main application layer responsible for hotel booking database operations.
 
-Supabase Auth manages user authentication. The frontend obtains an access token and sends it to Django, where the backend verifies the user's identity and role.
+The Next.js frontend sends HTTP requests to my Django REST API. Django receives these requests, validates the information, applies the business rules, and communicates with Supabase PostgreSQL to store and retrieve hotel application data.
 
-Evidence can be demonstrated through:
+For authentication, I integrated Supabase Auth. When a user logs in, Supabase provides an access token. The frontend sends this token to Django when making protected API requests. Django verifies the user's identity and checks their role and permissions before allowing the requested operation.
 
-- Browser Network tab.
-- Django terminal request logs.
-- Supabase Table Editor.
-- Authentication request and response information.
+Therefore, in my architecture, Next.js communicates with Django for application operations, while Django handles the main hotel database operations through Supabase PostgreSQL. Supabase Auth separately manages user authentication.
 
-The access token itself must not be exposed during the demonstration.
+**Evidence I can show during my presentation:**
+
+- Browser Network tab to show frontend API requests.
+- Django terminal request logs to show backend activity.
+- Supabase Table Editor to show stored application records.
+- Authentication request and response information to explain token-based authentication.
+
+I will not expose the actual access token during the demonstration because it is sensitive authentication information.
 
 # 18. Future Improvements
 
-Possible future improvements include:
+Although I have developed the main functionality of my hotel booking system, I have identified several areas that I can improve in the future.
 
-- Real simultaneous-user concurrency testing.
-- Additional automated integration tests.
-- Enhanced reporting and analytics.
-- Improved production monitoring.
-- Further performance optimization.
-- Additional hotel management features.
+These include:
+
+- Performing real simultaneous-user concurrency testing.
+- Adding more automated integration tests.
+- Improving reporting and analytics.
+- Enhancing production monitoring.
+- Further optimizing application performance.
+- Adding additional hotel management features.
+
+These improvements would help me make the application more reliable, efficient, and suitable for more demanding hotel operations.
 
 # 19. Conclusion
 
-Grand Hills Hotel provides a web-based solution for hotel reservations and hotel management.
+Through this project, I developed **Grand Hills Hotel**, a full-stack web-based hotel room booking and management system.
 
-The system integrates Next.js, Django REST Framework, Supabase PostgreSQL, and Supabase Authentication to provide room availability searches, guest reservations, role-based dashboards, booking management, payments, and hotel administration.
+My main goal was to provide a platform that makes hotel reservations easier for guests while helping hotel staff manage daily operations more efficiently.
 
-The application applies server-side validation, booking price calculation, and database transaction techniques to support reliable reservation management.
+To achieve this, I integrated Next.js, Django REST Framework, Supabase PostgreSQL, Supabase Authentication, and Supabase Storage.
 
-The project has been deployed using Vercel for the frontend and Render for the backend, with Supabase providing database, authentication, and storage services.
+I implemented functionality for room availability searches, guest reservations, role-based dashboards, booking management, payment records, and hotel administration.
 
-The project demonstrates the practical application of full-stack web development, relational database management, REST API development, authentication, and software testing.
+I also applied server-side validation, booking price calculation, and database transaction techniques to support reliable reservation management.
+
+I deployed the frontend using Vercel and the backend using Render, with Supabase providing the database, authentication, and storage services.
+
+Working on this project helped me apply my knowledge of full-stack web development, relational database management, REST API development, authentication, role-based access control, and software testing.
+
+Overall, I achieved my main objective of developing and deploying a hotel booking system that demonstrates how different web technologies can work together to support hotel reservation and management operations.
 
 ---
 
 # Project Author
 
-**Student Name:** Niyogisubizo Benoit
+| Item | Details |
+|---|---|
+| Student Name | Niyogisubizo Benoit |
+| Registration Number | 223007262 |
+| Institution | University of Rwanda |
+| School | College of Business and Economics (CBE) |
+| Department | Business Information Technology (BIT) |
+| Academic Year | 2026-2027 |
+| Project Title | Grand Hills Hotel - Hotel Room Booking System |
+| Live Website | https://grand-hills-hotel-booking-system.vercel.app/ |
+| GitHub Repository | https://github.com/Niyogisubizo743/grand-hills-hotel-booking-system |
 
-**Registration Number:** 223007262
+---
 
-**Institution:** University of Rwanda
-
-**School:** College of Business and Economics (CBE)
-
-**Department:** Business Information Technology (BIT)
-
-**Academic Year:** 2026-2027
-
-**Project Title:** Grand Hills Hotel - Hotel Room Booking System
-
-**Live Website:** https://grand-hills-hotel-booking-system.vercel.app/
-
-**GitHub Repository:** https://github.com/Niyogisubizo743/grand-hills-hotel-booking-system
+**Developed by Niyogisubizo Benoit**  
+University of Rwanda  
+College of Business and Economics  
+Department of Business Information Technology
