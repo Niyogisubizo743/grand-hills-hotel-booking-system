@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 
 type GalleryImage = { id: number; image_path: string; display_order: number };
 type Room = { id: number; room_number: string | number; type: string; capacity: number; price_per_night: string | number; description: string; image: string; status: string; gallery_images: GalleryImage[] };
-const API = (process.env.NEXT_PUBLIC_DJANGO_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const API = (process.env.NEXT_PUBLIC_DJANGO_API_URL || "https://grand-hills-hotel-backend.onrender.com").replace(/\/$/, "");
 function imageUrl(path?: string) { if (!path) return ""; if (/^https?:\/\//i.test(path)) return path; return `${API}/${path.replace(/^\//, "")}`; }
 
 function RoomDetailsContent() {

@@ -41,7 +41,7 @@ type GalleryItem = {
 
 type AccountRole = "ADMIN" | "RECEPTIONIST" | "GUEST";
 
-const BACKEND_URL = "http://127.0.0.1:8000";
+const BACKEND_URL = "https://grand-hills-hotel-backend.onrender.com";
 const API_URL = `${BACKEND_URL}/api/hotel/rooms/`;
 const AVAILABILITY_API = `${BACKEND_URL}/api/hotel/availability/`;
 

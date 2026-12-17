@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -9,7 +9,7 @@ import { supabase } from "@/lib/supabase";
 import { CurrencySwitcher, useCurrency } from "@/components/currency";
 
 const API_URL =
-  process.env.NEXT_PUBLIC_DJANGO_API_URL || "http://127.0.0.1:8000";
+  process.env.NEXT_PUBLIC_DJANGO_API_URL || "https://grand-hills-hotel-backend.onrender.com";
 
 type Row = Record<string, any>;
 
